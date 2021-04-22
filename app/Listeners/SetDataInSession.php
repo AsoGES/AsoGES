@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Support\Facades\Log;
 
 class SetDataInSession {
 
@@ -32,6 +33,11 @@ class SetDataInSession {
                 $_SESSION["logged_user_association_name"] = $event->association_id;
                 $_SESSION["token"] = $event->token;
                 $_SESSION["logged"] = 1;
+                Log::debug($event->event_type_name, ["username" => $event->username,
+                                              "user_id"=> $event->uid,
+                                              "association_id"=>$event->uid,
+                                              "user_rol_id"=> $event->rol_id,
+                                              "session_token"=> $event->token]);
             } catch (Exception $ex) {
                 die($ex);
             }
@@ -40,6 +46,11 @@ class SetDataInSession {
                 session_destroy();
                 session_start();
                 $_SESSION["logged"]=0;
+                Log::debug($event->event_type_name, ["username" => $event->username,
+                                              "user_id"=> $event->uid,
+                                              "association_id"=>$event->uid,
+                                              "user_rol_id"=> $event->rol_id,
+                                              "session_token"=> $event->token]);
             } catch (Exception $ex) {
                 die($ex);
             }

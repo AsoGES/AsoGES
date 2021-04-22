@@ -9,7 +9,7 @@ use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
-
+use Illuminate\Support\Facades\Log;
 class LoggedUser
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
@@ -19,6 +19,7 @@ class LoggedUser
     public $rol_id;
     public $token;
     public $event_type;
+    public $event_type_name="A user has logged in.";
     /**
      * Create a new event instance.
      *

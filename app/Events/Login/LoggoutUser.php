@@ -14,6 +14,12 @@ class LoggoutUser
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
     public $event_type;
+    public $username;
+    public $user_id;
+    public $rol_id;
+    public $association_id;
+    public $token;
+    public $event_type_name="A user has logged out.";
     /**
      * Create a new event instance.
      *
@@ -22,6 +28,12 @@ class LoggoutUser
     public function __construct()
     {
         $this->event_type="logout";
+        $this->username=$_SESSION["logged_user"];
+        $this->uid=$_SESSION["logged_user_id"];
+        $this->rol_id=$_SESSION["logged_user_rol_id"];
+        $this->association_id=$_SESSION["logged_user_association_id"];
+        $this->token=$_SESSION["token"];
+        
     }
 
     /**

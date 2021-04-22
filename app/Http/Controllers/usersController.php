@@ -3,18 +3,25 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Users;
 
-class usersController extends Controller
-{
-    public function __construct(){
+class usersController extends Controller {
+
+    public function __construct() {
         session_start();
-        $_SESSION["logged_user"]="adanabad";
-        if(!authController::isAuthenticated()){
-            die("inice sesion");
+        $_SESSION["logged_user"] = "adanabad";
+        if (!authController::isAuthenticated()) {
+            return view('login')->with("error", "Debe iniciar sesión.");
         }
     }
-    public function viewAll() {
-        
-        return view('users.all');
+
+    public static function viewAll() {
+        $arreglo = Users::getAll($_SESSION["token"]);
+        if (array_key_exists("result", $arreglo)) {
+            return view("login", compact("redirect"));
+        } else {
+            return view('users.all')->with('arreglo', $arreglo);
+        }
     }
+
 }
