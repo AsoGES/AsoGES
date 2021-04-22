@@ -17,7 +17,7 @@
 
             /* sign in FORM */
             html,body{
-                 background-image: url("/storage/background.png");
+                background-image: url("/storage/background.png");
             }
             .titulos {
                 font-family: 'Nunito', sans-serif;
@@ -147,7 +147,10 @@
         </script>
         <div class="error">
             @if(isset($error))
-            {{$error}}
+            
+            <div class="alert alert-danger" role="alert">
+                {{$error}}
+            </div>
             @endif
         </div>
         <div id="logreg-forms">

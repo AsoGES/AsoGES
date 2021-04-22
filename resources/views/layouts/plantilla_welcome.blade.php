@@ -118,11 +118,10 @@
                 </div>
 
                 <div class="links">
-                    <a href="/">Inicio</a>
- 
                     @if($_SESSION["logged"]==true)
-                    <a href="{{env('NAVBAR_LINK_PARTNERS')}}">Socios</a>
-                    <a href="{{env('NAVBAR_LINK_ACTAS')}}">Actas</a>
+                    <a href="/users">Socios</a>
+                    <a href="/users">Users</a>
+                    <a href=/charters">Actas</a>
                     <a href="/logout">Cerrar sesión</a>
                     @else
                     <a href="/login">Iniciar sesión</a>
@@ -133,6 +132,6 @@
         </div>
         @yield("infoGeneral")
         @yield("pie")
-        <div div class="piedepagina"><a>Sistema de gestión de asociaciones - asoGES - Soluciones Informáticas NUBEZAR</a></div>
+        <div div class="piedepagina"><a>AsoGES - Sistema de gestión de asociaciones - Soluciones Informáticas NUBEZAR</a></div>
     </body>
 </html>

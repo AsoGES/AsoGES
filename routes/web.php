@@ -27,3 +27,4 @@ Route::get('/users/view/{id}','usersController@viewById');
 
 
 Route::get('/soporte','miController@soporte');
+Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
