@@ -43,6 +43,7 @@ class SetDataInSession {
             }
         }else if($event->event_type == "logout"){
             try {
+                
                 session_destroy();
                 session_start();
                 $_SESSION["logged"]=0;

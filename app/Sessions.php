@@ -1,15 +1,15 @@
 <?php
-
 namespace App;
-
 use Illuminate\Database\Eloquent\Model;
 use App\Http\Controllers;
+use Illuminate\Support\Facades\Log;
+
 class Sessions extends Model
 {
     public static function authUser($txtuser, $txtpassword) {
         $url = "http://nubezar.corp:8081/?resource=sessions&action=insert&username=$txtuser&password=$txtpassword&ip=" . Controllers\ToolsController::getUserIp();
         if(!$data = json_decode(file_get_contents($url), true)){
-            //Log::debug("Error al conectar con el authserver.");
+            Log::debug("Error al conectar con el authserver.");
             die("error al conectar con el servicor de auth.");
         }
 
@@ -21,13 +21,13 @@ class Sessions extends Model
                     "token" => $data["session"]["token"],
                     "association_id"=>$data["session"]["association_id"]);  
             } else {
-                //Log::debug("Error al iniciar sesión. El usuario @$txtuser no está habilitado.");
-                echo "User status not valid.";
+                Log::debug("Intento de inicio de sesión fallido. El usuario @$txtuser no está habilitado.");
+                echo "El usuario está deshabilitado.";
                 exit();
             }
         } else {
-            //Log::debug("Error al iniciar sesión. Credenciales incorrectas.");
-            echo "credential error";
+            Log::debug("Intento de inicio de sesión fallido. Credenciales incorrectas.");
+            echo "Credenciales incorrectas.";
             exit();
         }
     }

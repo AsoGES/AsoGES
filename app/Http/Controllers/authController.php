@@ -22,7 +22,10 @@ class authController extends Controller {
     public function login(Request $request) {
         if ($request->input("txtuser") & $request->input("txtpassword")) {
             $_sessions = App\Sessions::authUser($request->input("txtuser"), $request->input("txtpassword"));
-            event(new \App\Events\Login\LoggedUser(array("username" => $_sessions["logged_user"],
+            if($_sessions["user_status"]==1){
+                die("el user esta deshabilitado");
+            }
+            event(new Login\LoggedUser(array("username" => $_sessions["logged_user"],
                                                          "uid" => $_sessions["logged_user_id"],
                                                          "rol_id" => $_sessions["logged_user_rol_id"],
                                                          "association_id" => $_sessions["association_id"],
@@ -34,7 +37,7 @@ class authController extends Controller {
     }
 
     public function logout() {
-        event(new \App\Events\Login\LoggoutUser());
+        event(new Login\LoggoutUser());
         return view("welcome");
     }
 

@@ -27,6 +27,7 @@ class LoggoutUser
      */
     public function __construct()
     {
+        
         $this->event_type="logout";
         $this->username=$_SESSION["logged_user"];
         $this->uid=$_SESSION["logged_user_id"];

@@ -8,6 +8,7 @@ use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvi
 use Illuminate\Support\Facades\Event;
 use App\Events\Login;
 use App\Listeners;
+use App\Listeners\Notifications;
 class EventServiceProvider extends ServiceProvider
 {
     /**
@@ -22,6 +23,7 @@ class EventServiceProvider extends ServiceProvider
         ],*/
         Login\LoggedUser::class=>[
             Listeners\SetDataInSession::class,
+            Notifications\EmailDispatcher::class,
         ],
         Login\LoggoutUser::class=>[
             Listeners\SetDataInSession::class,

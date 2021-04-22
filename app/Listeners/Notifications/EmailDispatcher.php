@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Listeners;
+namespace App\Listeners\Notifications;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
-
+use \App\Http\Controllers\Comunication\emailController;
 class EmailDispatcher
 {
     /**
@@ -25,6 +25,6 @@ class EmailDispatcher
      */
     public function handle($event)
     {
-        //
+        emailController::send($event);
     }
 }
