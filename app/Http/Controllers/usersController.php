@@ -23,5 +23,15 @@ class usersController extends Controller {
             return view('users.all')->with('arreglo', $arreglo);
         }
     }
-
+    public static function search(Request $request) {
+        return view('users.search')->with('arreglo', $arreglo);
+    }
+    public static function viewByUsername(Request $request) {
+        $arreglo = Users::getByUsername($request->input("username"), $_SESSION["token"]);
+        if (array_key_exists("result", $arreglo)) {
+            return view("users.search") ->with('arreglo', $arreglo);
+        } else {
+            return view('users.search')->with('arreglo', $arreglo);
+        }
+    }
 }

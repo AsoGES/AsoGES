@@ -16,6 +16,7 @@ class LoggoutUser
     public $event_type;
     public $username;
     public $user_id;
+    public $uid;
     public $rol_id;
     public $association_id;
     public $token;

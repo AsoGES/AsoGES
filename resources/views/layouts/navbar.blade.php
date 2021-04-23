@@ -9,7 +9,7 @@
                 <li class="nav-item">
                     <a class="nav-link active" aria-current="page" href="/">Inicio</a>
                 </li>
-                @if($_SESSION["logged_user_rol_id"]=="2")
+                @if($_SESSION["current_uid"]=="2")
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Socios
@@ -23,7 +23,7 @@
 
                     </ul>
                 </li>
-                
+
                 @endif
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -35,7 +35,7 @@
                         <li><a class="dropdown-item" href="/charters">Registro<kbd></kbd></a></li>
                     </ul>
                 </li>
-                @if($_SESSION["logged_user_rol_id"]=="2")
+                @if($_SESSION["current_uid"]=="2")
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Órdenes
@@ -60,8 +60,6 @@
                     <a class="nav-link" aria-current="page" href="{{env('NAVBAR_LINK_NOTICIAS')}}">Noticias</a>
                 </li>
                 <li class="nav-item">
-
-                    @if (isset($_SESSION["logged_user"]) && !empty($_SESSION["logged_user"])) 
                 <li class='nav-item dropdown'>
                     <a class='nav-link dropdown-toggle' href='#' id='navbarDropdown' role='button' data-bs-toggle='dropdown' aria-expanded='false'>
                         Mi Perfil
@@ -75,20 +73,25 @@
                         <li><a class='dropdown-item' href='http://nubezar.corp:8000/logout/'>Cerrar sesión</a></li>
                     </ul>
                 </li>
-                @else 
-                <a class='nav-link disabled' href='#' tabindex='-1' aria-disabled='true'>Mi Perfil</a>
-                @endif        
                 </li>
             </ul>
-            <label><b>{{$_SESSION["logged_user"]}}</b></label>
+            <label><b>{{$_SESSION["current_association_id"]}}</b></label>
             <button type="button" class="btn btn-primary">
-                @ {{$_SESSION["logged_user"]}} <a href="#" onclick=""><span class="badge bg-secondary"><div id="recargado"></div></span></a>
+                @ {{$_SESSION["current_username"]}} <a href="#" onclick=""><span class="badge bg-secondary"><div id="recargado"></div></span></a>
                 <span class="visually-hidden"></span>
             </button>
             <form class="d-flex" action="http://nubezar.corp:8000/buscar" method="get">
-                <input class="form-control me-2" type="search" placeholder="Término a buscar" aria-label="Término a buscar" name="termino">
+                <input class="form-control me-2" id="txtsearch" type="search" placeholder="Término a buscar" aria-label="Término a buscar" name="termino">
                 <button class="btn btn-outline-success" type="submit">Buscar</button>
             </form>
+            <script>
+                window.addEventListener("load", function () {
+                    document.getElementById("txtsearch").addEventListener("keyup", function () {
+                        console.logdocument.getElemetById("txtsearch").value
+                        )
+                    })
+                })
+            </script>
         </div>
     </div>
 </nav>

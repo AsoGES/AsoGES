@@ -19,9 +19,11 @@ Route::get('/login','authController@login_page');
 Route::post('/_login','authController@login');
 Route::get('/logout','authController@logout');
 
-Route::get('/partners','usersController@viewAll');
+Route::get('/partners','partnersController@viewAll');
+Route::get('/partners/create','partnersController@create_form');
 
 Route::get('/users','usersController@viewAll');
+
 Route::get('/users/view/{id}','usersController@viewById');
 
 

@@ -19,11 +19,12 @@ class Sessions extends Model
                     "logged_user_id" => $data["session"]["user_id"],
                     "logged_user_rol_id" => 2,
                     "token" => $data["session"]["token"],
-                    "association_id"=>$data["session"]["association_id"]);  
+                    "association_id"=>$data["session"]["association_id"],
+                    "user_status"=>$data["session"]["user_status"]);  
             } else {
                 Log::debug("Intento de inicio de sesión fallido. El usuario @$txtuser no está habilitado.");
-                echo "El usuario está deshabilitado.";
-                exit();
+               die("El usuario está deshabilitado.");
+                
             }
         } else {
             Log::debug("Intento de inicio de sesión fallido. Credenciales incorrectas.");
