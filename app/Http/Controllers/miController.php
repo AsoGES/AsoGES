@@ -11,7 +11,6 @@ class miController extends Controller
         $_SESSION["logged_user"]="adan";
     }
     public function welcome() {
-        
         return view('welcome');
     }
     public function soporte() {
