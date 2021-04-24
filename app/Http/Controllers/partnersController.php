@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Partners;
 
 class partnersController extends Controller {
-
     public function __construct() {
         session_start();
         if (!authController::isAuthenticated()) {

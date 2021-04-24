@@ -29,4 +29,8 @@ Route::get('/users/view/{id}','usersController@viewById');
 
 
 Route::get('/soporte','miController@soporte');
+
+Route::get('/doc_verify/{doc_token}','reportsController@verify');
+Route::get('/reports/create','reportsController@create');
+
 Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');

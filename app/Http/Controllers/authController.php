@@ -39,12 +39,9 @@ class authController extends Controller {
     }
 
     public static function isAuthenticated() {
-        if (isset($_SESSION["current_uid"])) {
-            if (!empty($_SESSION["current_uid"])) {
-                return true;
-            } else {
-                return false;
-            }
+        if (isset($_SESSION["current_uid"]) & !empty($_SESSION["token"])) {
+            //die($_SESSION["token"]);
+            return true;
         } else {
             return false;
         }

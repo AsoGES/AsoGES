@@ -14,6 +14,7 @@
                 <th scope="col">Estado</th>
                 <th scope="col">Socio</th>
                 <th scope="col">Fecha alta</th>
+                <th scope="col"></th>
             </tr>
         </thead>
         <tbody>
@@ -45,6 +46,8 @@
                             <a class="dropdown-item" href="{{env('ASOGES_URL')}}/users/view/{{$post['id']}}">Ver usuario</a>
                             <a class="dropdown-item" href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}">Editar usuario</a>
                             <a class="dropdown-item" href="{{env('ASOGES_URL')}}/users/delete/{{$post['id']}}">Borrar usuario</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/reports/create"  target="_blank">Reporte</a>
                         </div>
                     </div>
                 </td>
