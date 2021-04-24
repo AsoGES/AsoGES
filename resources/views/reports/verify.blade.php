@@ -4,7 +4,7 @@
 
 @section("infoGeneral")
 <div class="contenido">
-    <div class="subtitulos"><h4>VERIFICAR REPORTE</h4></div>
+    <div class="subtitulos"><h4>VISOR DE REPORTES</h4></div>
     @if(!isset($_GET['_token']) or empty($_GET['_token']))
     <form class="form-inline" method="get" action="">
         <div class="form-group mb-2">

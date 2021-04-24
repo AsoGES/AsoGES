@@ -47,7 +47,7 @@
                             <a class="dropdown-item" href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}">Editar usuario</a>
                             <a class="dropdown-item" href="{{env('ASOGES_URL')}}/users/delete/{{$post['id']}}">Borrar usuario</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="/reports/create"  target="_blank">Reporte</a>
+                            <a class="dropdown-item" href="/reports/create/info_user/{{$post['id']}}"  target="_blank">Reporte</a>
                         </div>
                     </div>
                 </td>
