@@ -49,4 +49,9 @@ class authController extends Controller {
             return false;
         }
     }
+    public static function isAuthenticatedOrRedirect() {
+        if (!self::isAuthenticated()) {
+            return view('login')->with("error", "Debe iniciar sesión.");
+        }
+    }
 }

@@ -9,13 +9,15 @@ class partnersController extends Controller {
 
     public function __construct() {
         session_start();
-        $_SESSION["logged_user"] = "adanabad";
         if (!authController::isAuthenticated()) {
             return view('login')->with("error", "Debe iniciar sesión.");
         }
     }
 
     public static function viewAll() {
+        if (!authController::isAuthenticated()) {
+            return view('login')->with("error", "Debe iniciar sesión.");
+        }
         $arreglo = Partners::getAll($_SESSION["token"]);
         if (array_key_exists("result", $arreglo)) {
             return view("login", compact("redirect"));
@@ -25,6 +27,9 @@ class partnersController extends Controller {
     }
 
     public static function create_form() {
+        if (!authController::isAuthenticated()) {
+            return view('login')->with("error", "Debe iniciar sesión.");
+        }
         return view("partners.create");
     }
 

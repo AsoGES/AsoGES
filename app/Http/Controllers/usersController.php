@@ -6,16 +6,19 @@ use Illuminate\Http\Request;
 use App\Users;
 
 class usersController extends Controller {
-
-    public function __construct() {
+    private $usersRepository;
+    public function __construct(\App\Repositories\UsersRepository $usersRepository) {
         session_start();
-        $_SESSION["logged_user"] = "adanabad";
         if (!authController::isAuthenticated()) {
             return view('login')->with("error", "Debe iniciar sesión.");
         }
+        $this->usersRepository=$usersRepository;
     }
 
     public static function viewAll() {
+        if (!authController::isAuthenticated()) {
+            return view('login')->with("error", "Debe iniciar sesión.");
+        }
         $arreglo = Users::getAll($_SESSION["token"]);
         if (array_key_exists("result", $arreglo)) {
             return view("login", compact("redirect"));
@@ -24,9 +27,15 @@ class usersController extends Controller {
         }
     }
     public static function search(Request $request) {
+        if (!authController::isAuthenticated()) {
+            return view('login')->with("error", "Debe iniciar sesión.");
+        }
         return view('users.search')->with('arreglo', $arreglo);
     }
     public static function viewByUsername(Request $request) {
+        if (!authController::isAuthenticated()) {
+            return view('login')->with("error", "Debe iniciar sesión.");
+        }
         $arreglo = Users::getByUsername($request->input("username"), $_SESSION["token"]);
         if (array_key_exists("result", $arreglo)) {
             return view("users.search") ->with('arreglo', $arreglo);

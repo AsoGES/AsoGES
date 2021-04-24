@@ -16,7 +16,7 @@
                 <th scope="col">Documento</th>
                 <th scope="col">Tipo Socio</th>
                 <th scope="col">Usuario</th>
-                <th scope="col">Opciones</th>
+                <th scope="col"> </th>
             </tr>
         </thead>
         <tbody>
@@ -28,10 +28,23 @@
                 <td>{{$post['doc_type_name']}}</td>
                 <td>{{$post['document']}}</td>
                 <td>{{$post['partner_type_name']}}</td>
-                <td><a href="{{env('ASOGES_URL')}}/users/view/{{$post['id']}}" class="btn btn-success">Ver</a></td>
-                <td><a href="{{env('ASOGES_URL')}}/partners/view/{{$post['id']}}" class="btn btn-success">X</a>
-                    <a href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}" class="btn btn-warning">X</a>
-                    <a href="{{env('ASOGES_URL')}}/users/delete/{{$post['id']}}" class="btn btn-danger">X</a>
+                <td>
+                    <!--<a href="{{env('ASOGES_URL')}}/users/view/{{$post['id']}}" class="btn btn-success">Ver</a>-->
+                    <a href="{{env('ASOGES_URL')}}/users/view/{{$post['id']}}" title="Ver usuario">
+                        <img alt="imagen html de ejemplo" src="/storage/ver.png" width="58" height="35" />
+                    </a>
+                </td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Opciones
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="{{env('ASOGES_URL')}}/partners/view/{{$post['id']}}">Ver socio</a>
+                            <a class="dropdown-item" href="{{env('ASOGES_URL')}}/partners/edit/{{$post['id']}}">Editar socio</a>
+                            <a class="dropdown-item" href="{{env('ASOGES_URL')}}/partners/delete/{{$post['id']}}">Borrar socio</a>
+                        </div>
+                    </div>
                 </td> 
             </tr>
             @endforeach
@@ -40,15 +53,15 @@
     <nav aria-label="...">
         <ul class="pagination">
             <li class="page-item disabled">
-                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                <a class="page-link" href="#" tabindex="-1">Anterior</a>
             </li>
             <li class="page-item active"><a class="page-link" href="#">1</a></li>
             <li class="page-item disabled">
-                <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
+            <li class="page-item disabled"><a class="page-link" href="#">2</a></li>
             </li>
             <li class="page-item disabled"><a class="page-link" href="#">3</a></li>
             <li class="page-item disabled">
-                <a class="page-link" href="#">Next</a>
+                <a class="page-link" href="#">Siguiente</a>
             </li>
         </ul>
     </nav>

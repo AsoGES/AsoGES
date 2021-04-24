@@ -17,7 +17,7 @@ class Sessions extends Model
             if ($data["session"]["user_status"] == "1") {
                 return array("logged_user" => "$txtuser",
                     "logged_user_id" => $data["session"]["user_id"],
-                    "logged_user_rol_id" => 2,
+                    "logged_user_rol_id" => $data["session"]["user_rol_id"],
                     "token" => $data["session"]["token"],
                     "association_id"=>$data["session"]["association_id"],
                     "user_status"=>$data["session"]["user_status"]);  

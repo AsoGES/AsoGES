@@ -9,13 +9,13 @@
                 <li class="nav-item">
                     <a class="nav-link active" aria-current="page" href="/">Inicio</a>
                 </li>
-                @if($_SESSION["current_uid"]=="2")
+                @if($_SESSION["current_rol_id"]==2)
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Socios
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="{{env('NAVBAR_LINK_SOCIOS_CREATE')}}">Crear</a></li>
+                        <li><a class="dropdown-item" href="{{env('APP_URL')}}/partners/create">Crear</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="/partners">Consultar socios<kbd id="countpartners"></kbd></a></li>
                         <li><hr class="dropdown-divider"></li>

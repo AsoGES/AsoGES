@@ -30,10 +30,10 @@ class LoggoutUser
     {
         
         $this->event_type="logout";
-        $this->username=$_SESSION["logged_user"];
-        $this->uid=$_SESSION["logged_user_id"];
-        $this->rol_id=$_SESSION["logged_user_rol_id"];
-        $this->association_id=$_SESSION["logged_user_association_id"];
+        $this->username=$_SESSION["current_username"];
+        $this->uid=$_SESSION["current_uid"];
+        $this->rol_id=$_SESSION["current_rol_id"];
+        $this->association_id=$_SESSION["current_association_id"];
         $this->token=$_SESSION["token"];
         
     }

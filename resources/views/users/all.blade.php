@@ -17,23 +17,36 @@
             </tr>
         </thead>
         <tbody>
-@foreach ($arreglo as $post) 
+            @foreach ($arreglo as $post) 
             <tr>
                 <td>{{$post['id']}}</td>
                 <td>{{$post['username']}}</td>
                 <td>{{$post['type_name']}}</td>
-                
+
                 @if($post['status_name']=="Habilitado")
                 <td><a href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}/status_to/2" class="btn btn-success">Habilitado</a></td>
                 @else
                 <td><a href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}/status_to/1" class="btn btn-danger active">Deshabilitado</a></td>  
                 @endif
-                
-                <td><a href="{{env('ASOGES_URL')}}/partners/view/{{$post['partner_id']}}" class="btn btn-info">Ver socio</a></td>
+
+                <td>
+                    <!--<a href="{{env('ASOGES_URL')}}/partners/view/{{$post['partner_id']}}" class="btn btn-info">Ver socio</a>-->
+                    <a href="{{env('ASOGES_URL')}}/partners/view/{{$post['partner_id']}}" title="Ver socio">
+                        <img alt="imagen html de ejemplo" src="/storage/ver.png" width="58" height="35" />
+                    </a>
+                </td>
                 <td>{{$post['created_at']}}</td>
-                <td><a href="{{env('ASOGES_URL')}}/users/view/{{$post['id']}}"><img src="storage/ver.png" alt="" width="50px" height="50px"/></a>
-                    <a href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}" class="btn btn-warning">X</a>
-                    <a href="{{env('ASOGES_URL')}}/users/delete/{{$post['id']}}" class="btn btn-danger">X</a>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Opciones
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="{{env('ASOGES_URL')}}/users/view/{{$post['id']}}">Ver usuario</a>
+                            <a class="dropdown-item" href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}">Editar usuario</a>
+                            <a class="dropdown-item" href="{{env('ASOGES_URL')}}/users/delete/{{$post['id']}}">Borrar usuario</a>
+                        </div>
+                    </div>
                 </td>
             </tr>
             @endforeach
@@ -42,15 +55,15 @@
     <nav aria-label="...">
         <ul class="pagination">
             <li class="page-item disabled">
-                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                <a class="page-link" href="#" tabindex="-1">Anterior</a>
             </li>
             <li class="page-item active"><a class="page-link" href="#">1</a></li>
             <li class="page-item disabled">
-                <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
+            <li class="page-item disabled"><a class="page-link" href="#">2</a></li>
             </li>
             <li class="page-item disabled"><a class="page-link" href="#">3</a></li>
             <li class="page-item disabled">
-                <a class="page-link" href="#">Next</a>
+                <a class="page-link" href="#">Siguiente</a>
             </li>
         </ul>
     </nav>
