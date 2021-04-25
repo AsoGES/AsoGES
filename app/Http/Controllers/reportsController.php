@@ -28,7 +28,8 @@ class reportsController extends Controller
         }
     }
     public function create() {
-        if($doc_token=Reports::create(array("owner"=>"Asociacion Juvenil ALLAGESNLP",
+        if($doc_token=Reports::create(array("uid"=>"22",
+                                            "owner"=>"Asociacion Juvenil ALLAGESNLP",
                                             "username"=>"@adanabad",
                                             "partner_id"=>"99",
                                             "rol_name"=>"Junta Directiva"))){

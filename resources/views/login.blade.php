@@ -147,15 +147,18 @@
         </script>
         <div class="error">
             @if(isset($error))
-            
-            <div class="alert alert-danger" role="alert">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
                 {{$error}}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
             @endif
         </div>
         <div id="logreg-forms">
             <form class="form-signin" action="http://nubezar.corp:8000/_login" method="post">
                 {{ csrf_field() }}
+                <h1 class="h3 mb-3 font-weight-normal" style="text-align: center"> AsoGES - Sistema de Gestión de Asociaciones</h1>
                 <h1 class="h3 mb-3 font-weight-normal" style="text-align: center"> INICIAR SESIÓN</h1>
                 <p style="text-align:center"> Use sus credenciales para iniciar sesión.  </p>
                 <table>
@@ -220,25 +223,7 @@
 
         </div>
         <p style="text-align:center">
-            <a href="function toggleResetPswd(e){
-               e.preventDefault();
-               $('#logreg-forms .form-signin').toggle() // display:block or none
-               $('#logreg-forms .form-reset').toggle() // display:block or none
-               }
-
-               function toggleSignUp(e){
-               e.preventDefault();
-               $('#logreg-forms .form-signin').toggle(); // display:block or none
-               $('#logreg-forms .form-signup').toggle(); // display:block or none
-               }
-
-               $(()=>{
-               // Login Register Form
-               $('#logreg-forms #forgot_pswd').click(toggleResetPswd);
-               $('#logreg-forms #cancel_reset').click(toggleResetPswd);
-               $('#logreg-forms #btn-signup').click(toggleSignUp);
-               $('#logreg-forms #cancel_signup').click(toggleSignUp);
-               })g" target="_blank" style="color:black">Soluciones Informáticas NUBEZAR</a>
+            <a href="" target="_blank" style="color:black">Soluciones Informáticas NUBEZAR</a>
         </p>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
         <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
