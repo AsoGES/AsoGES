@@ -118,6 +118,9 @@
                 </div>
 
                 <div class="links">
+                    @if(!isset($_SESSION["logged"]))
+                        <?php $_SESSION["logged"]==0 ?>
+                    @endif
                     @if($_SESSION["logged"]==true)
                     <a href="/users">Socios</a>
                     <a href="/users">Users</a>

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Reports extends Model {
 
     public static function create(array $data) {
-        $url = "http://nubezar.corp:8084/pdf_creator/?info_user&owner=" . urlencode($data["owner"]) . "&partner_id=" . urlencode($data["partner_id"]) . "&username=" . urlencode($data["username"]) . "&rol_id=1&status_name=Habilitado&last_change_date=20-01-2021";
+        $url = "http://nubezar.corp:8084/pdf_creator/?info_user&owner=" . urlencode($data["owner"]) . "&partner_id=" . urlencode($data["partner_id"]) . "&username=" . urlencode($data["username"]) . "&rol_name=" . urlencode($data["rol_name"]) . "&status_name=" . urlencode($data["status_name"]) . "&last_change_date=20-01-2021";
         $response = json_decode(file_get_contents($url), "false");
         /*
         $fields = array('owner' => 'ALLAGESNLP', 'username' => urlencode('valor 2'));

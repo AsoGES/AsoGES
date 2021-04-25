@@ -6,9 +6,26 @@
 @section("infoGeneral")
 <div class="contenido">
     <div class="subtitulos"><h4>CONSULTAR SOCIOS {{$_SESSION["token"]}}</h4></div>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group mr-2">
+            <button class="btn btn-sm btn-outline-secondary"><a href="/partners/create">Alta nuevo socio</a></button>
+        </div>
+        
+        <div class="btn-group mr-2">
+            <button class="btn btn-sm btn-outline-secondary">imprimir</button>
+            <button class="btn btn-sm btn-outline-secondary">Exportar</button>
+        </div>
+        
+        <button class="btn btn-sm btn-outline-secondary dropdown-toggle">
+            <span data-feather="calendar"></span>
+            Estado
+        </button>
+        
     <table class="table table-striped">
         <thead>
             <tr>
+                <th scope="col"></th>
+                <th scope="col"><input type="checkbox" value="" id="check-selected"></th>
                 <th scope="col">#</th>
                 <th scope="col">Nombre</th>
                 <th scope="col">Apellidos</th>
@@ -22,6 +39,8 @@
         <tbody>
             @foreach ($arreglo as $post) 
             <tr>
+                <td></td>
+                <td><input class="form-check-input" type="checkbox" value="" id="check-selected"></td>
                 <td>{{$post['id']}}</td>
                 <td>{{$post['name']}}</td>
                 <td>{{$post['surname']}}</td>
@@ -43,6 +62,8 @@
                             <a class="dropdown-item" href="{{env('ASOGES_URL')}}/partners/view/{{$post['id']}}">Ver socio</a>
                             <a class="dropdown-item" href="{{env('ASOGES_URL')}}/partners/edit/{{$post['id']}}">Editar socio</a>
                             <a class="dropdown-item" href="{{env('ASOGES_URL')}}/partners/delete/{{$post['id']}}">Borrar socio</a>
+                            
+                            <a class="dropdown-item" href="{{env('ASOGES_URL')}}/partners/view/{{$post['id']}}" disabled>Configurar usuario</a>
                         </div>
                     </div>
                 </td> 

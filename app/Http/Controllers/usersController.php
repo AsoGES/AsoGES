@@ -44,7 +44,7 @@ class usersController extends Controller {
         }
     }
     public static function viewById($id) {
-        $arreglo = Users::getById($id, $_SESSION["token"]);
+        $arreglo = Users::getById($id);
         if (array_key_exists("result", $arreglo)) {
             return view("users.view") ->with('user_data ', $arreglo);
         } else {

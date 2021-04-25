@@ -5,9 +5,26 @@
 @section("infoGeneral")
 <div class="contenido">
     <div class="subtitulos"><h4>CONSULTAR USUARIOS {{$_SESSION["token"]}}</h4></div>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group mr-2">
+            <button class="btn btn-sm btn-outline-secondary"><a href="/users/create">Alta nuevo usuario</a></button>
+        </div>
+        
+        <div class="btn-group mr-2">
+            <button class="btn btn-sm btn-outline-secondary">Imprimir</button>
+            <button class="btn btn-sm btn-outline-secondary">Exportar</button>
+        </div>
+        
+        <button class="btn btn-sm btn-outline-secondary dropdown-toggle">
+            <span data-feather="calendar"></span>
+            Estado
+        </button>
+        
     <table class="table table-striped">
         <thead>
             <tr>
+                <th scope="col"></th>
+                <th scope="col"><input type="checkbox" onClick="toggle(this)"/></th>
                 <th scope="col">#</th>
                 <th scope="col">Usuario</th>
                 <th scope="col">Tipo</th>
@@ -17,9 +34,21 @@
                 <th scope="col"></th>
             </tr>
         </thead>
+        <script>
+            function toggle(source) {
+                checkboxes = document.getElementsByName('check_selected_dynamic');
+
+                for (var i = 0, n = checkboxes.length; i < n; i++) {
+                    checkboxes[i].checked = source.checked;
+                }
+
+            }
+        </script>
         <tbody>
             @foreach ($arreglo as $post) 
             <tr>
+                <td></td>
+                <td><input class="form-check-input" type="checkbox" value="" id="check_selected" name="check_selected_dynamic"></td>
                 <td>{{$post['id']}}</td>
                 <td>{{$post['username']}}</td>
                 <td>{{$post['type_name']}}</td>
