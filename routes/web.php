@@ -15,23 +15,30 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/','miController@welcome');
 
-Route::get('/login','authController@login_page');
+//INICIO/ CIERRE DE SESIÓN
+Route::get('/login','authController@login_page')->middleware('not.auth');
 Route::post('/_login','authController@login');
-Route::get('/logout','authController@logout');
+Route::get('/logout','authController@logout')->middleware('auth.session');
 
-Route::get('/partners','partnersController@viewAll');
-Route::get('/partners/create','partnersController@create_form');
+//SOCIOS
+Route::get('/partners','partnersController@viewAll')->middleware('auth.session');
+Route::get('/partners/create','partnersController@create_form')->middleware('auth.session');
 
-Route::get('/users','usersController@viewAll');
+//USUARIOS
+Route::get('/users','usersController@viewAll')->middleware('auth.session');
+Route::get('/users/view/{id}','usersController@viewById')->middleware('auth.session');
 
-Route::get('/users/view/{id}','usersController@viewById');
+
+//DOCUMENTOS Y REPORTES
+Route::get('/doc_verify/{doc_token}','reportsController@verify')->middleware('auth.session');
+Route::get('/reports/create','reportsController@create')->middleware('auth.session');
+Route::get('/reports/create/info_user/{uid}','reportsController@create_info_user')->middleware('auth.session');
+
+//RESET PWD
+Route::get('resetpassword','resetPwdController@reset_pwd_send_email')->middleware('not.auth');
+Route::get('resetpassword/{pwd_token}','resetPwdController@reset_pwd_form')->middleware('not.auth');
 
 
-
-Route::get('/soporte','miController@soporte');
-
-Route::get('/doc_verify/{doc_token}','reportsController@verify');
-Route::get('/reports/create','reportsController@create');
-Route::get('/reports/create/info_user/{uid}','reportsController@create_info_user');
-
+//OTRAS RUTAS
 Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
+Route::get('/soporte','miController@soporte');

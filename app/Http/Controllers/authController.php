@@ -13,9 +13,6 @@ class authController extends Controller {
     }
 
     public function login_page() {
-        if (self::isAuthenticated()) {
-            return view('welcome');
-        }
         return view('login');
     }
 
@@ -36,19 +33,5 @@ class authController extends Controller {
     public function logout() {
         event(new Login\LoggoutUser());
         return view("welcome");
-    }
-
-    public static function isAuthenticated() {
-        if (isset($_SESSION["current_uid"]) & !empty($_SESSION["token"])) {
-            //die($_SESSION["token"]);
-            return true;
-        } else {
-            return false;
-        }
-    }
-    public static function isAuthenticatedOrRedirect() {
-        if (!self::isAuthenticated()) {
-            return view('login')->with("error", "Debe iniciar sesión.");
-        }
     }
 }
