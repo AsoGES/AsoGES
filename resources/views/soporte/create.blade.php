@@ -6,7 +6,7 @@
 <div class="contenido">
     <div class="subtitulos"><h4>SOPORTE</h4></div>
     <form>
-        
+
         <div class="form-row">
             <div class="form-group col-md-6">
                 <label for="inputCity">Asunto</label>
@@ -17,10 +17,15 @@
                 <select id="inputState" class="form-control" required>
                     <option selected>Elegir...</option>
                     <?php
-                    $tipos = array( 'CRM',
-                                        'Portal del Socio',
-                                        'Facturación'
-                    );
+                    if ($_SESSION["current_rol_id"] == "2") {
+                        $tipos = array('CRM',
+                            'Portal del Socio',
+                            'Facturación'
+                        );
+                    }else{
+                        $tipos = array('Portal del Socio');
+                    }
+
                     $array_num = count($tipos);
                     ?>
                     @for($i = 0; $i < $array_num; ++$i)

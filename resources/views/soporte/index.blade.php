@@ -33,7 +33,7 @@
             </div>
             <div class="form-group mx-sm-3 mb-2">
                 <label for="inputPassword2" class="sr-only">Nº de ticket</label>
-                <input type="password" class="form-control" id="inputPassword2" placeholder="Nº de ticket">
+                <input type="text" class="form-control" id="inputPassword2" placeholder="Nº de ticket">
             </div>
             <button type="submit" class="btn btn-primary mb-2">Consultar estado</button>
         </form>

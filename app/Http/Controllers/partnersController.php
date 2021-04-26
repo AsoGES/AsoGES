@@ -3,7 +3,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Partners;
-
+use App\Users;
 class partnersController extends Controller {
     public function __construct() {
         session_start();
@@ -23,6 +23,7 @@ class partnersController extends Controller {
         if (!isset($arreglo["id"])or empty($arreglo["id"])) {
             die("error no respuesta del service api ");
         } else {
+            $arreglo["username"]=Users::getById($arreglo["user_id"])["username"];
             return view('partners.info')->with('data', $arreglo);
         }
     }

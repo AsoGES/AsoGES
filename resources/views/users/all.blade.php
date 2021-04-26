@@ -50,7 +50,7 @@
                 <td></td>
                 <td><input class="form-check-input" type="checkbox" value="" id="check_selected" name="check_selected_dynamic"></td>
                 <td>{{$post['id']}}</td>
-                <td>{{$post['username']}}</td>
+                <td>{{"@".$post['username']}}</td>
                 <td>{{$post['type_name']}}</td>
 
                 @if($post['status_name']=="Habilitado")

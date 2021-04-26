@@ -53,15 +53,6 @@
                 <input type="text" class="form-control" id="inputZip" value="{{$data["name"]}}"readonly>
             </div>
         </div>
-        <div class="form-group">
-            <div class="form-check">
-                <input type="file" class="form-control-file" id="exampleFormControlFile1">
-                <input class="form-check-input" type="checkbox" id="gridCheck">
-                <label class="form-check-label" for="gridCheck">
-                    Aceptación RGPD. (Anexar doc.)
-                </label>
-            </div>
-        </div>
         <button type="submit" class="btn btn-primary">Guardar cambios</button>
     </form>
     <hr style="border:15px; border-color:grey;">
@@ -71,7 +62,7 @@
             <form>
                 <div class="form-group col-md-12">
                     <label for="inputEmail4">Usuario</label>
-                    <input type="email" class="form-control" id="inputEmail4" placeholder="Email" value="{{$data['user_id']}}" readonly>
+                    <input type="email" class="form-control" id="inputEmail4" placeholder="Email" value="{{$data['username']}}" readonly>
                 </div>
                 <div><p>Restablecer Contraseña</p></div>
                 <button type="submit" class="btn btn-primary">Restablecer</button>

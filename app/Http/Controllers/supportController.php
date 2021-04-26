@@ -10,10 +10,11 @@ class supportController extends Controller
         session_start();
     }
     public function supportPage() {
-        if(!isset(Tickets::getAllByUserId($_SESSION["current_rol_id"])["result"])){
-            return view("soporte.index")->with("data", Tickets::getAllByUserId($_SESSION["current_rol_id"]));
+        if(!isset(Tickets::getAllByUserId($_SESSION["current_uid"])["result"])){
+            return view("soporte.index")->with("data", Tickets::getAllByUserId($_SESSION["current_uid"]));
         }else{
-            return view("soporte.index")->with("data", "");
+            $data=array();
+            return view("soporte.index")->with("data", $data);
         }
         
     }

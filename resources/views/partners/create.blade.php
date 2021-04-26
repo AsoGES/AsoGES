@@ -104,6 +104,14 @@
             </div>
         </div>
         <div class="form-group">
+            <label for="customFile">Importar imagen del socio</label>
+            <div class="custom-file">
+                
+                <input type="file" class="custom-file-input" id="customFile">
+                <label class="custom-file-label" for="customFile"></label>
+            </div>
+        </div>
+        <div class="form-group">
             <div class="form-check">
                 <input class="form-check-input" type="checkbox" id="gridCheck">
                 <label class="form-check-label" for="gridCheck">
