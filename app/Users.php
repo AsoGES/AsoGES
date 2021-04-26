@@ -19,7 +19,7 @@ class Users extends Model
         return $data;
     }
     public static function getById($id){
-        $data = json_decode(file_get_contents('http://nubezar.corp:8081/?resource=users&action=getById&uid='), true);
+        $data = json_decode(file_get_contents('http://nubezar.corp:8081/?resource=users&action=getById&uid='.$id), true);
         if (empty($data['id']) or !isset($data['id'])) {
             echo "El id solicitado no corresponde a ningun usuario";
             exit();

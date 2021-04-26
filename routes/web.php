@@ -22,6 +22,7 @@ Route::get('/logout','authController@logout')->middleware('auth.session');
 
 //SOCIOS
 Route::get('/partners','partnersController@viewAll')->middleware('auth.session');
+Route::get('/partners/view/{id}','partnersController@view')->middleware('auth.session');
 Route::get('/partners/create','partnersController@create_form')->middleware('auth.session');
 
 //USUARIOS
@@ -40,9 +41,10 @@ Route::get('resetpassword','resetPwdController@reset_pwd_send_email')->middlewar
 Route::get('resetpassword/{pwd_token}','resetPwdController@reset_pwd_form')->middleware('not.auth');
 
 //SOPORTE
-Route::get('/support','miController@soporte')->middleware('auth.session');
+Route::get('/support','supportController@supportPage')->middleware('auth.session');
 Route::get('/support/ticket/{id}','miController@soporte')->middleware('auth.session');
-Route::get('/support/ticket/create','supportController@create')->middleware('auth.session');
+Route::get('/support/create','supportController@create')->middleware('auth.session');
+Route::get('/support/view_status','supportController@info_ticket_form');
 
 //OTRAS RUTAS
 Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');

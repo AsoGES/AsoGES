@@ -9,15 +9,8 @@ class reportsController extends Controller
 {
     public function __construct() {
         session_start();
-        if (!authController::isAuthenticated()) {
-            return view('login')->with("error", "Debe iniciar sesión.");
-        }
     }
     public function verify($doc_token) {
-        //$this->verifySesion();
-        if (!authController::isAuthenticated()) {
-            return view('login')->with("error", "Debe iniciar sesión.");
-        }
         if(!empty($doc_token)){
             $report_data= Reports::getByToken($doc_token);
             $doc_data=array("doc_token"=>$doc_token,
@@ -49,11 +42,6 @@ class reportsController extends Controller
                                             "last_change_date"=>$user_data["last_change_date"]))){ 
             //return $doc_token;
             return redirect('/doc_verify/'.$doc_token.'?_token='.$doc_token);
-        }
-    }
-    private function verifySesion() {
-        if (!authController::isAuthenticated()) {
-            return view('login')->with("error", "Debe iniciar sesión.");
         }
     }
 }

@@ -78,7 +78,7 @@
                 </li>
                 </li>
             </ul>
-            <label><b>{{$_SESSION["current_association_id"]}}</b></label>
+            <label><b>{{$_SESSION["current_association_name"]}}</b></label>
             <button type="button" class="btn btn-primary">
                 @ {{$_SESSION["current_username"]}} <a href="#" onclick=""><span class="badge bg-secondary"><div id="recargado"></div></span></a>
                 <span class="visually-hidden"></span>

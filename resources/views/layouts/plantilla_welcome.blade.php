@@ -138,6 +138,14 @@
         </div>
         @yield("infoGeneral")
         @yield("pie")
-        <div div class="piedepagina"><a>AsoGES - Sistema de gestión de asociaciones - Soluciones Informáticas NUBEZAR</a></div>
+        <div div class="piedepagina">
+                @if(isset($_SESSION["current_association_name"]))
+                <a>{{$_SESSION["current_association_name"]}}
+                <br>AsoGES - Sistema de gestión de asociaciones </div>
+                @else
+                <a>AsoGES - Sistema de gestión de asociaciones 
+                - Soluciones Informáticas NUBEZAR</a></div>
+                @endif
+                
     </body>
 </html>

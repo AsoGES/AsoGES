@@ -5,7 +5,7 @@ namespace App\Listeners;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Log;
-
+use App\Associations;
 class SetDataInSession {
 
     /**
@@ -31,7 +31,7 @@ class SetDataInSession {
                 $_SESSION["current_username"] = $event->username;
                 $_SESSION["current_rol_id"] = $event->rol_id;
                 $_SESSION["current_association_id"] = $event->association_id;
-                $_SESSION["current_association_name"] = $event->association_id;
+                $_SESSION["current_association_name"] = Associations::getById($event->association_id)["name"];
                 $_SESSION["logged"] = 1;
                 Log::debug($event->event_type_name, ["username" => $event->username,
                                               "user_id"=> $event->uid,
