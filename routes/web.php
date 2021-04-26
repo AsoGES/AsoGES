@@ -27,6 +27,7 @@ Route::get('/partners/create','partnersController@create_form')->middleware('aut
 //USUARIOS
 Route::get('/users','usersController@viewAll')->middleware('auth.session');
 Route::get('/users/view/{id}','usersController@viewById')->middleware('auth.session');
+Route::get('/users/edit/{user_id}/status_to/{new_status}','usersController@setStatusTo')->middleware('auth.session');
 
 
 //DOCUMENTOS Y REPORTES

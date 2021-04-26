@@ -119,17 +119,19 @@
 
                 <div class="links">
                     @if(!isset($_SESSION["logged"]))
-                        <?php $_SESSION["logged"]==0 ?>
+                        <?php $_SESSION["logged"]=0 ?>
                     @endif
                     @if($_SESSION["logged"]==true)
                     <a href="/users">Socios</a>
-                    <a href="/users">Users</a>
-                    <a href=/charters">Actas</a>
+                    <a href="/partners">Users</a>
+                    <a href="/charters">Actas</a>
+                    <a href="/documents">Documentos</a>
+                    <a href="/billing">Cuotas</a>
                     <a href="/logout">Cerrar sesión</a>
                     @else
                     <a href="/login">Iniciar sesión</a>
                     @endif
-                    <a href="https://centrodeayuda.asoges.es">Soporte Técnico</a>
+                    <a href="https://centrodeayuda.asoges.es">Soporte</a>
                 </div>
             </div>
         </div>

@@ -39,4 +39,12 @@ class usersController extends Controller {
             return view('users.view')->with('user_data ', $arreglo);
         }
     }
+    public static function setStatusTo($user_id, $new_status){
+        if(Users::setStatus($user_id, $new_status)){
+            return redirect("/users");
+        }else{
+            die("new status err");
+            return false;
+        }
+    }
 }

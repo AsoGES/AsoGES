@@ -55,8 +55,10 @@
 
                 @if($post['status_name']=="Habilitado")
                 <td><a href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}/status_to/2" class="btn btn-success">Habilitado</a></td>
-                @else
+                @elseif($post['status_name']=="Deshabilitado")
                 <td><a href="{{env('ASOGES_URL')}}/users/edit/{{$post['id']}}/status_to/1" class="btn btn-danger active">Deshabilitado</a></td>  
+                @else
+                <td><a href="" class="btn btn-danger active" disabled="disabled">{{$post['status_name']}}</a></td>  
                 @endif
 
                 <td>
