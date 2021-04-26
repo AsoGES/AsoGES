@@ -9,7 +9,7 @@
         <h4 class="alert-heading">¿Tienes una incidencia?</h4>
         <p>Si tienes un problema con cualquiera de nuestros productos reportalo creando un nuevo ticket y te ayudaremos a solucionarlo.Si desea actualizar una peticion ya realizada utiliza el formulario de la derecha Comprobar estado de Ticket, solamente los usuarios registrados pueden abrir un nuevo ticket.</p>
         <hr>
-        <p class="mb-0">Para abrir un nuevo ticket has click en el siguiente boton. <button type="button" class="btn btn-danger">Abrir ticket de incidencia</button></p>
+        <p class="mb-0">Para abrir un nuevo ticket has click en el siguiente boton. <a href="/support/ticket/create" class="btn btn-danger">Abrir ticket de incidencia</a></p>
     </div>
     <div class="alert alert-secondary" role="alert">
         <h4 class="alert-heading">Consultar estado de un ticket.</h4>

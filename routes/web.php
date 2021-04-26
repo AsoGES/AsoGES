@@ -39,7 +39,10 @@ Route::get('/reports/create/info_user/{uid}','reportsController@create_info_user
 Route::get('resetpassword','resetPwdController@reset_pwd_send_email')->middleware('not.auth');
 Route::get('resetpassword/{pwd_token}','resetPwdController@reset_pwd_form')->middleware('not.auth');
 
+//SOPORTE
+Route::get('/support','miController@soporte')->middleware('auth.session');
+Route::get('/support/ticket/{id}','miController@soporte')->middleware('auth.session');
+Route::get('/support/ticket/create','supportController@create')->middleware('auth.session');
 
 //OTRAS RUTAS
 Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
-Route::get('/support','miController@soporte')->middleware('auth.session');
