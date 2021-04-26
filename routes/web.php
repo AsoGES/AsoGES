@@ -42,4 +42,4 @@ Route::get('resetpassword/{pwd_token}','resetPwdController@reset_pwd_form')->mid
 
 //OTRAS RUTAS
 Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
-Route::get('/soporte','miController@soporte');
+Route::get('/support','miController@soporte')->middleware('auth.session');
