@@ -52,5 +52,9 @@ class Sessions extends Model
             return false;
         }
     }
+    public static function getAllByUser($uid){
+        $json = file_get_contents("http://nubezar.corp:8081/?resource=sessions&action=getAllByUser&uid=$uid");
+        return json_decode($json, "false");  
+    }
 
 }

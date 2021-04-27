@@ -21,13 +21,10 @@ class supportController extends Controller
     public function create() {
         return view("soporte.create");
     }
+    public function createticket(Request $request) {
+        return view("soporte.create");
+    }
     public function info_ticket_form() {
-        $_SESSION["current_rol_id"]=0;
-        $_SESSION["current_username"]=" ";
-        $_SESSION["current_uid"]=" ";
-        $_SESSION["current_association_id"]=" ";
-        $_SESSION["current_association_name"]=" ";
- 
         return view("soporte.no_logged");
     }
 }

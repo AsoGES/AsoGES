@@ -5,7 +5,7 @@
 @section("infoGeneral")
 <div class="contenido">
     <div class="subtitulos"><h4>SOPORTE</h4></div>
-    <form>
+    <form action="/support/create-ticket">
 
         <div class="form-row">
             <div class="form-group col-md-6">

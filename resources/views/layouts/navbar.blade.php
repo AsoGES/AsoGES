@@ -17,7 +17,7 @@
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <li><a class="dropdown-item" href="{{env('APP_URL')}}/partners/create">Crear</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="/partners/search">Consultar socios<kbd id="countpartners"></kbd></a></li>
+                        <li><a class="dropdown-item" href="/partners">Consultar socios<kbd id="countpartners"></kbd></a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="/users">Consultar usuarios<kbd id="countpartners"></kbd></a></li>
 
@@ -87,14 +87,6 @@
                 <input class="form-control me-2" id="txtsearch" type="search" placeholder="Término a buscar" aria-label="Término a buscar" name="txtdocument">
                 <button class="btn btn-outline-success" type="submit">Buscar</button>
             </form>
-            <script>
-                window.addEventListener("load", function () {
-                    document.getElementById("txtsearch").addEventListener("keyup", function () {
-                        console.logdocument.getElemetById("txtsearch").value
-                        )
-                    })
-                })
-            </script>
         </div>
     </div>
 </nav>

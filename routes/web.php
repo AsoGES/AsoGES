@@ -21,10 +21,10 @@ Route::post('/_login','authController@login');
 Route::get('/logout','authController@logout')->middleware('auth.session');
 
 //SOCIOS
-Route::get('/partners','partnersController@viewAll')->middleware('auth.session');
+Route::get('/partners/all','partnersController@viewAll')->middleware('auth.session');
 Route::get('/partners/view/{id}','partnersController@view')->middleware('auth.session');
 Route::get('/partners/create','partnersController@create_form')->middleware('auth.session');
-Route::get('/partners/search','partnersController@searchByDocument');
+Route::get('/partners/','partnersController@searchByDocument');
 //USUARIOS
 Route::get('/users','usersController@viewAll')->middleware('auth.session');
 Route::get('/users/view/{id}','usersController@viewById')->middleware('auth.session');
@@ -44,7 +44,10 @@ Route::get('resetpassword/{pwd_token}','resetPwdController@reset_pwd_form')->mid
 Route::get('/support','supportController@supportPage')->middleware('auth.session');
 Route::get('/support/ticket/{id}','miController@soporte')->middleware('auth.session');
 Route::get('/support/create','supportController@create')->middleware('auth.session');
+Route::get('/support/create-ticket','supportController@create-ticket')->middleware('auth.session');
 Route::get('/support/view_status','supportController@info_ticket_form');
 
 //OTRAS RUTAS
 Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
+
+Route::get('test', 'partnersController@test');

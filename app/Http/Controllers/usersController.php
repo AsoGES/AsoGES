@@ -6,10 +6,12 @@ use Illuminate\Http\Request;
 use App\Users;
 
 class usersController extends Controller {
+
     private $usersRepository;
+
     public function __construct(\App\Repositories\UsersRepository $usersRepository) {
         session_start();
-        $this->usersRepository=$usersRepository;
+        $this->usersRepository = $usersRepository;
     }
 
     public static function viewAll() {
@@ -20,31 +22,33 @@ class usersController extends Controller {
             return view('users.all')->with('arreglo', $arreglo);
         }
     }
-    public static function search(Request $request) {
-        return view('users.search')->with('arreglo', $arreglo);
-    }
+
     public static function viewByUsername(Request $request) {
         $arreglo = Users::getByUsername($request->input("username"), $_SESSION["token"]);
         if (array_key_exists("result", $arreglo)) {
-            return view("users.search") ->with('arreglo', $arreglo);
+            return view("users.search")->with('arreglo', $arreglo);
         } else {
             return view('users.search')->with('arreglo', $arreglo);
         }
     }
+
     public static function viewById($id) {
         $arreglo = Users::getById($id);
-        if (array_key_exists("result", $arreglo)) {
-            return view("users.view") ->with('user_data ', $arreglo);
+        $session_data= \App\Sessions::getAllByUser($id);
+        if (!isset($arreglo["id"])or empty($arreglo["id"])) {
+            die("error no respuesta del service api ");
         } else {
-            return view('users.view')->with('user_data ', $arreglo);
+            return view("users.view")->with('data', $arreglo)->with('session_data', $session_data);
         }
     }
-    public static function setStatusTo($user_id, $new_status){
-        if(Users::setStatus($user_id, $new_status)){
+
+    public static function setStatusTo($user_id, $new_status) {
+        if (Users::setStatus($user_id, $new_status)) {
             return redirect("/users");
-        }else{
+        } else {
             die("new status err");
             return false;
         }
     }
+
 }

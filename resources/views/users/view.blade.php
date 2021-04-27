@@ -20,21 +20,31 @@
         </thead>
         <tbody>
             <tr>
-                <td>{{$user_data['user_id']}}</td>
-                <td>{{$user_data['username']}}</td>
-                <td>{{$user_data['username']}}</td>
+                <td>{{$data['id']}}</td>
+                <td>{{$data['username']}}</td>
+                <td>{{$data['type_name']}}</td>
 
-                @if($user_data['status_name']=="Habilitado")
-                <td><a href="{{env('ASOGES_URL')}}/users/edit/{{$user_data['user_id']}}/status_to/2" class="btn btn-success">Habilitado</a></td>
+                @if($data['status_name']=="Habilitado")
+                <td><a href="{{env('ASOGES_URL')}}/users/edit/{{$data['id']}}/status_to/2" class="btn btn-success">Habilitado</a></td>
                 @else
-                <td><a href="{{env('ASOGES_URL')}}/users/edit/{{$user_data['user_id']}}/status_to/1" class="btn btn-danger active">Deshabilitado</a></td>  
+                <td><a href="{{env('ASOGES_URL')}}/users/edit/{{$data['id']}}/status_to/1" class="btn btn-danger active">Deshabilitado</a></td>  
                 @endif
 
-                <td><a href="{{env('ASOGES_URL')}}/partners/view/{{$user_data['user_id']}}" class="btn btn-info">Ver socio</a></td>
-                <td>{{$user_data['user_id']}}</td>
-                <td><a href="{{env('ASOGES_URL')}}/users/view/{{$user_data['user_id']}}"><img src="http://nubezar.corp/APIRest/img/ver.png" alt="" width="50px" height="50px"/></a>
-                    <a href="{{env('ASOGES_URL')}}/users/edit/{{$user_data['user_id']}}" class="btn btn-warning">X</a>
-                    <a href="{{env('ASOGES_URL')}}/users/delete/{{$user_data['user_id']}}" class="btn btn-danger">X</a>
+                <td><a href="{{env('ASOGES_URL')}}/partners/view/{{$data['id']}}" class="btn btn-info">Ver socio</a></td>
+                <td>{{$data['created_at']}}</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Opciones
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="">Ver usuario</a>
+                            <a class="dropdown-item" href="">Editar usuario</a>
+                            <a class="dropdown-item" href="">Borrar usuario</a>
+                           <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href=""  target="_blank">Reporte</a>
+                        </div>
+                    </div>
                 </td>
             </tr>
         </tbody>
@@ -51,24 +61,23 @@
                 </tr>
             </thead>
             <tbody>
+                @if(isset($session_data))
+                @foreach ($session_data as $sessions) 
                 <tr>
-                    <th scope="row">1</th>
-                    <td>00-00-0000 00:00</td>
-                    <td>Inactivo</td>
-                    <td>127.0.0.01</td>
+                    <th scope="row">{{$sessions["id"]}}</th>
+                    <td>{{$sessions["date"]}}</td>
+                    <td>{{$sessions["status"]}}</td>
+                    <td>{{$sessions["ip"]}}</td>
                 </tr>
+                @endforeach
+                @else
                 <tr>
-                    <th scope="row">2</th>
-                    <td>00-00-0000 00:00</td>
-                    <td>Inactivo</td>
-                    <td>127.0.0.01</td>
+                    <th scope="row">---</th>
+                    <td>---</td>
+                    <td>---</td>
+                    <td>---</td>
                 </tr>
-                <tr>
-                    <th scope="row">3</th>
-                    <td>00-00-0000 00:00</td>
-                    <td>Activo</td>
-                    <td>127.0.0.01</td>
-                </tr>
+                @endif
             </tbody>
         </table>
     </div>

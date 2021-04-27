@@ -11,10 +11,10 @@
         <div class="btn-group mr-2">
             <form action="/partners/search" method="get">
 
-                <input type="text" class="form-control" id="txtdocument" name="txtdocument" placeholder="Apellidos">
+                <input type="text" class="form-control" id="txtsurname" name="txtsurname" placeholder="Apellidos">
                 </div>
-        <div class="btn-group mr-2">
-                <input type="text" class="form-control" id="txtdocument" name="txtdocument" placeholder="Documento">
+                <div class="btn-group mr-2">
+                    <input type="text" class="form-control" id="txtdocument" name="txtdocument" placeholder="Documento" autofocus>
                 </div>
                 <div class="btn-group mr-2">
                     <input type="submit" class="btn btn-sm btn-outline-secondary" value="Buscar">
@@ -28,12 +28,10 @@
                     <button class="btn btn-sm btn-outline-secondary" onclick="javascript:window.print()">Imprimir</button>
                     <button class="btn btn-sm btn-outline-secondary">Exportar</button>
                 </div>
-
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle">
                     <span data-feather="calendar"></span>
                     Estado
                 </button>
-
                 <table class="table table-striped">
                     <thead>
                         <tr>
@@ -84,6 +82,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                <div class="resultados"></div>
                 <nav aria-label="...">
                     <ul class="pagination">
                         <li class="page-item disabled">
@@ -99,7 +98,6 @@
                         </li>
                     </ul>
                 </nav>
-
         </div>
         @endsection
 
