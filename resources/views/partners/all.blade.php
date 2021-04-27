@@ -4,16 +4,6 @@
 @endsection
 
 @section("infoGeneral")
-<script>
-    function toggle(source) {
-        checkboxes = document.getElementsByName('check_selected_dynamic');
-
-        for (var i = 0, n = checkboxes.length; i < n; i++) {
-            checkboxes[i].checked = source.checked;
-        }
-
-    }
-</script>
 <div class="contenido">
     <div class="subtitulos"><h4>CONSULTAR SOCIOS {{$_SESSION["token"]}}</h4></div>
     <div class="btn-toolbar mb-2 mb-md-0">

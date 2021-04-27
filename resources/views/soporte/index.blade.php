@@ -2,16 +2,7 @@
 @section("cabecera")
 @endsection
 @section("infoGeneral")
-<script>
-    function toggle(source) {
-        checkboxes = document.getElementsByName('check_selected_dynamic');
 
-        for (var i = 0, n = checkboxes.length; i < n; i++) {
-            checkboxes[i].checked = source.checked;
-        }
-
-    }
-</script>
 <div class="contenido">
     <div class="subtitulos"><h4>SOPORTE {{$_SESSION["token"]}}</h4></div>
 
