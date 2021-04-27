@@ -24,7 +24,7 @@ Route::get('/logout','authController@logout')->middleware('auth.session');
 Route::get('/partners','partnersController@viewAll')->middleware('auth.session');
 Route::get('/partners/view/{id}','partnersController@view')->middleware('auth.session');
 Route::get('/partners/create','partnersController@create_form')->middleware('auth.session');
-
+Route::get('/partners/search','partnersController@searchByDocument');
 //USUARIOS
 Route::get('/users','usersController@viewAll')->middleware('auth.session');
 Route::get('/users/view/{id}','usersController@viewById')->middleware('auth.session');

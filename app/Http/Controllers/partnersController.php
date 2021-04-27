@@ -17,6 +17,14 @@ class partnersController extends Controller {
             return view('partners.all')->with('arreglo', $arreglo);
         }
     }
+    public static function searchByDocument(Request $request) {
+        $arreglo = Partners::searchByDocument($request->input("txtdocument"));
+        if ($arreglo) {
+            return view('partners.search')->with('arreglo', $arreglo);
+        } else {
+            die("no result");
+        }
+    }
     
     public static function view($id) {
         $arreglo = Partners::getById($id);

@@ -122,7 +122,7 @@
                         <?php $_SESSION["logged"]=0 ?>
                     @endif
                     @if($_SESSION["logged"]==true)
-                    <a href="/partners">Socios</a>
+                    <a href="/partners/search">Socios</a>
                     <a href="/users">Users</a>
                     <a href="/charters">Actas</a>
                     <a href="/documents">Documentos</a>

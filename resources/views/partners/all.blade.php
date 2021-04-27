@@ -17,19 +17,21 @@
 <div class="contenido">
     <div class="subtitulos"><h4>CONSULTAR SOCIOS {{$_SESSION["token"]}}</h4></div>
     <div class="btn-toolbar mb-2 mb-md-0">
+        
+        
         <div class="btn-group mr-2">
             <a href="/partners/create" class="btn btn-sm btn-outline-secondary">Alta nuevo socio</a>
         </div>
-
         <div class="btn-group mr-2">
-            <button class="btn btn-sm btn-outline-secondary">Imprimir</button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="javascript:window.print()">Imprimir</button>
             <button class="btn btn-sm btn-outline-secondary">Exportar</button>
         </div>
-
-        <button class="btn btn-sm btn-outline-secondary dropdown-toggle">
-            <span data-feather="calendar"></span>
-            Estado
-        </button>
+        <div class="btn-group mr-2">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle">
+                <span data-feather="calendar"></span>
+                Estado
+            </button>
+        </div>
 
         <table class="table table-striped">
             <thead>
@@ -59,7 +61,7 @@
                     <td>{{$post['partner_type_name']}}</td>
                     <td>
                         <!--<a href="{{env('ASOGES_URL')}}/users/view/{{$post['id']}}" class="btn btn-success">Ver</a>-->
-                        <a href="{{env('ASOGES_URL')}}/users/view/{{$post['id']}}" title="Ver usuario">
+                        <a href="{{env('ASOGES_URL')}}/users/view/{{$post['user_id']}}" title="Ver usuario">
                             <img alt="imagen html de ejemplo" src="/storage/ver.png" width="58" height="35" />
                         </a>
                     </td>

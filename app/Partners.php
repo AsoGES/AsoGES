@@ -12,5 +12,9 @@ class Partners extends Model {
         $json = file_get_contents("http://nubezar.corp:8083/?resource=partners&action=getById&partner_id=$id");
         return json_decode($json, "false");
     }
+    public static function searchByDocument($document) {
+        $json = file_get_contents("http://nubezar.corp:8083/?resource=partners&action=getAllByDocument&document=$document&association_id=1");
+        return json_decode($json, "false");
+    }
 
 }
