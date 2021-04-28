@@ -22,7 +22,7 @@ class partnersController extends Controller {
     }
 
     public static function searchByDocument(Request $request) {
-        $arreglo = Partners::searchByDocument($request->input("txtdocument"));
+        $arreglo = Partners::searchByDocument($request->input("txtsurname"),$request->input("txtdocument"),$_SESSION["current_association_id"]);
         if ($arreglo) {
             return view('partners.search')->with('arreglo', $arreglo);
         } else {

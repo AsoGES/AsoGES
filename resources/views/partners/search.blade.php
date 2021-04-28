@@ -9,29 +9,26 @@
     <div class="subtitulos"><h4>CONSULTAR SOCIOS {{$_SESSION["token"]}}</h4></div>
     <div class="btn-toolbar mb-2 mb-md-0">
         <div class="btn-group mr-2">
-            <form action="/partners/search" method="get">
-
-                <input type="text" class="form-control" id="txtsurname" name="txtsurname" placeholder="Apellidos">
-                </div>
-                <div class="btn-group mr-2">
-                    <input type="text" class="form-control" id="txtdocument" name="txtdocument" placeholder="Documento" autofocus>
-                </div>
-                <div class="btn-group mr-2">
-                    <input type="submit" class="btn btn-sm btn-outline-secondary" value="Buscar">
-                    </form>
-                </div>
-                <div class="btn-group mr-2">
-                    <a href="/partners/create" class="btn btn-sm btn-outline-secondary">Alta nuevo socio</a>
-                </div>
-
-                <div class="btn-group mr-2">
-                    <button class="btn btn-sm btn-outline-secondary" onclick="javascript:window.print()">Imprimir</button>
-                    <button class="btn btn-sm btn-outline-secondary">Exportar</button>
-                </div>
-                <button class="btn btn-sm btn-outline-secondary dropdown-toggle">
-                    <span data-feather="calendar"></span>
-                    Estado
-                </button>
+            <form action="/partners" method="get">
+            <input type="text" class="form-control" id="txtsurname" name="txtsurname" placeholder="Apellidos">
+        </div>
+        <div class="btn-group mr-2">
+            <input type="text" class="form-control" id="txtdocument" name="txtdocument" placeholder="Documento" autofocus>
+        </div>
+        <div class="btn-group mr-2">
+            <input type="submit" class="btn btn-sm btn-outline-secondary" value="Buscar">
+            </form>
+        </div>
+        <div class="btn-group mr-2">
+            <a href="/partners/create" class="btn btn-sm btn-outline-secondary">Alta nuevo socio</a>
+        </div>
+        <div class="btn-group mr-2">
+            <button class="btn btn-sm btn-outline-secondary" onclick="javascript:window.print()">Imprimir</button>
+            <button class="btn btn-sm btn-outline-secondary">Exportar</button>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary dropdown-toggle">
+            <span data-feather="calendar"></span>
+        </button>
                 <table class="table table-striped">
                     <thead>
                         <tr>
